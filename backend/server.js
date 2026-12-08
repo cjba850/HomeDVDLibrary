@@ -409,11 +409,11 @@ app.post('/api/movies', requireAuth, async (req, res) => {
     const [result] = await pool.query(
       `INSERT INTO movies
          (barcode,movieName,actors,director,genre,year,runtime,plot,coverImage,
-          format,pop,rrp,pp,rating,comments,imdbId,imdbRating,language,country,studio,location)
-       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+          format,pop,rrp,pp,rating,comments,imdbId,imdbRating,language,country,studio,location,localPoster)
+       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
       [d.barcode,d.movieName,d.actors,d.director,d.genre,d.year,d.runtime,d.plot,
        d.coverImage,d.format||'DVD',d.pop,d.rrp,d.pp,d.rating,d.comments,
-       d.imdbId,d.imdbRating,d.language,d.country,d.studio,d.location]
+       d.imdbId,d.imdbRating,d.language,d.country,d.studio,d.location,d.localPoster || '']
     );
     res.status(201).json({ id: result.insertId, message: 'Movie added successfully' });
   } catch (e) {

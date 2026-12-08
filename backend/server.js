@@ -28,6 +28,7 @@ const dbConfig = {
   password: process.env.DB_PASS || 'dvdlib_secret',
   database: process.env.DB_NAME || 'dvdlibrary',
   charset:  'utf8mb4',
+  allowPublicKeyRetrieval: true,
 };
 // NOTE: All queries use pool.query() (client-side escaping) rather than
 // pool.execute() (server-side prepared statements) throughout this file.

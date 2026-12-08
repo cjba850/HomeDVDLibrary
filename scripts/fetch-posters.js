@@ -56,7 +56,8 @@ const pool = mysql.createPool({
   port:     parseInt(process.env.DB_PORT || '3306'),
   user:     process.env.DB_USER || 'dvdlib',
   password: process.env.DB_PASS || 'dvdlib_secret',
-  database: process.env.DB_NAME || 'dvdlibrary',
+  database: process.env.DB_NAME || 'dvdlibrary', 
+  allowPublicKeyRetrieval: true,
   waitForConnections: true,
   connectionLimit: 5,
 });
